@@ -485,23 +485,21 @@ def powerpi_temperature_trend(root, x, y, height):
     prop(trend, "show_toolbar", False)
 
 
-def powerpi_dark_mode_controls(root, x, y):
-    label(root, "Panel LED dark mode label", "Panel LED Dark mode", x, y, 164,
-          height=36, bold=True)
-    output_state(root, "Panel LED dark mode status", POWERPI_DARK_MODE_PV,
-                 "Dark mode switches off all front-panel button LEDs.\n$(pv_name)\n$(pv_value)",
-                 x + 168, y + 7)
-    for value, text, description, offset in (
-        (1, "Enable", "Switch off all front-panel button LEDs", 268),
-        (0, "Disable", "Restore front-panel button LED status", 344),
-    ):
-        node = button(root, f"{text} panel LED dark mode", text, x + offset, y + 2, 64, INK)
-        prop(node, "pv_name", POWERPI_DARK_MODE_PV)
-        prop(node, "tooltip", description)
-        action = ET.SubElement(ET.SubElement(node, "actions"), "action", type="write_pv")
-        prop(action, "description", description)
-        prop(action, "pv_name", "$(pv_name)")
-        prop(action, "value", value)
+def powerpi_dark_mode_toggle(root, x, y, width):
+    node = widget(root, "bool_button", "Panel LED dark mode toggle", x, y, width, 32)
+    prop(node, "pv_name", POWERPI_DARK_MODE_PV)
+    prop(node, "tooltip", "Turn Dark mode on to switch off all front-panel button LEDs.\n"
+         "$(pv_name)\n$(pv_value)")
+    prop(node, "bit", 0)
+    prop(node, "mode", 0)
+    prop(node, "labels_from_pv", False)
+    prop(node, "show_led", False)
+    prop(node, "off_label", "Dark mode off")
+    prop(node, "on_label", "Dark mode on")
+    color(node, "off_color", INK)
+    color(node, "on_color", GREEN)
+    color(node, "foreground_color", WHITE)
+    font(node, 14, True)
 
 
 def powerpi_panel():
@@ -512,9 +510,10 @@ def powerpi_panel():
     trend_y = first_row_y + len(rows) * row_spacing
     trend_height = 292
     root = display("FPF2:POWERPI01", POWERPI_ROW_WIDTH + 48, trend_y + trend_height + 24)
-    dark_mode_x = 24 + POWERPI_ROW_WIDTH - 408
+    dark_mode_width = 180
+    dark_mode_x = 24 + POWERPI_ROW_WIDTH - dark_mode_width
     label(root, "Title", "FPF2  /  POWERPI01", 24, 18, dark_mode_x - 36, 36, 26, True)
-    powerpi_dark_mode_controls(root, dark_mode_x, 18)
+    powerpi_dark_mode_toggle(root, dark_mode_x, 20, dark_mode_width)
     board_sensor_group(root)
     thermal_panel(root, 24, thermal_y, range(16), range(len(THERMAL_SENSORS)))
 
