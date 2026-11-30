@@ -48,6 +48,7 @@ POWERPI_ROW_WIDTH = 32 + 5 * (POWERPI_TOGGLE_WIDTH + POWERPI_COLUMN_GAP) + POWER
 POWERPI_ROW_REFRESH_PV = "sys://time"
 # A shared local PV alternates between 0 and 1 every 500 ms.
 POWERPI_BUTTON_FLASH_PV = "sim://ramp(0,1,0.5)"
+POWERPI_DARK_MODE_PV = f"{FPF2_POWERPI_CA}PANEL:DARK_MODE"
 POWERPI_TRIPS_PV = f"{FPF2_POWERPI_CA}TEMPERATURE:TRIPS"
 POWERPI_LIMITS_PV = f"{FPF2_POWERPI_CA}TEMPERATURE:LIMITS"
 POWERPI_THERMAL_HEIGHT = 68
@@ -484,6 +485,25 @@ def powerpi_temperature_trend(root, x, y, height):
     prop(trend, "show_toolbar", False)
 
 
+def powerpi_dark_mode_controls(root, x, y):
+    label(root, "Panel LED dark mode label", "Panel LED Dark mode", x, y, 164,
+          height=36, bold=True)
+    output_state(root, "Panel LED dark mode status", POWERPI_DARK_MODE_PV,
+                 "Dark mode switches off all front-panel button LEDs.\n$(pv_name)\n$(pv_value)",
+                 x + 168, y + 7)
+    for value, text, description, offset in (
+        (1, "Enable", "Switch off all front-panel button LEDs", 268),
+        (0, "Disable", "Restore front-panel button LED status", 344),
+    ):
+        node = button(root, f"{text} panel LED dark mode", text, x + offset, y + 2, 64, INK)
+        prop(node, "pv_name", POWERPI_DARK_MODE_PV)
+        prop(node, "tooltip", description)
+        action = ET.SubElement(ET.SubElement(node, "actions"), "action", type="write_pv")
+        prop(action, "description", description)
+        prop(action, "pv_name", "$(pv_name)")
+        prop(action, "value", value)
+
+
 def powerpi_panel():
     rows = [*FPF2_ENABLE_CHANNELS.items(), (None, range(8, 12)), (None, range(12, 16))]
     thermal_y = 154
@@ -492,8 +512,9 @@ def powerpi_panel():
     trend_y = first_row_y + len(rows) * row_spacing
     trend_height = 292
     root = display("FPF2:POWERPI01", POWERPI_ROW_WIDTH + 48, trend_y + trend_height + 24)
-    label(root, "Title", "FPF2  /  POWERPI01",
-          24, 18, POWERPI_ROW_WIDTH, 36, 26, True)
+    dark_mode_x = 24 + POWERPI_ROW_WIDTH - 408
+    label(root, "Title", "FPF2  /  POWERPI01", 24, 18, dark_mode_x - 36, 36, 26, True)
+    powerpi_dark_mode_controls(root, dark_mode_x, 18)
     board_sensor_group(root)
     thermal_panel(root, 24, thermal_y, range(16), range(len(THERMAL_SENSORS)))
 

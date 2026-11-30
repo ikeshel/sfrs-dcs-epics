@@ -11,7 +11,7 @@
     <name>Title</name>
     <x>24</x>
     <y>18</y>
-    <width>973</width>
+    <width>553</width>
     <height>36</height>
     <text>FPF2  /  POWERPI01</text>
     <font>
@@ -22,6 +22,101 @@
     </foreground_color>
     <horizontal_alignment>0</horizontal_alignment>
     <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Panel LED dark mode label</name>
+    <x>589</x>
+    <y>18</y>
+    <width>164</width>
+    <height>36</height>
+    <text>Panel LED Dark mode</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>Panel LED dark mode status</name>
+    <x>757</x>
+    <y>25</y>
+    <width>88</width>
+    <height>22</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:PANEL:DARK_MODE</pv_name>
+    <tooltip>Dark mode switches off all front-panel button LEDs.
+$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>OFF</off_label>
+    <on_label>ON</on_label>
+    <off_color>
+      <color red="91" green="108" blue="125" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Enable panel LED dark mode</name>
+    <x>857</x>
+    <y>20</y>
+    <width>64</width>
+    <height>32</height>
+    <text>Enable</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <background_color>
+      <color red="31" green="49" blue="67" />
+    </background_color>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:PANEL:DARK_MODE</pv_name>
+    <tooltip>Switch off all front-panel button LEDs</tooltip>
+    <actions>
+      <action type="write_pv">
+        <description>Switch off all front-panel button LEDs</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Disable panel LED dark mode</name>
+    <x>933</x>
+    <y>20</y>
+    <width>64</width>
+    <height>32</height>
+    <text>Disable</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <background_color>
+      <color red="31" green="49" blue="67" />
+    </background_color>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:PANEL:DARK_MODE</pv_name>
+    <tooltip>Restore front-panel button LED status</tooltip>
+    <actions>
+      <action type="write_pv">
+        <description>Restore front-panel button LED status</description>
+        <pv_name>$(pv_name)</pv_name>
+        <value>0</value>
+      </action>
+    </actions>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Board Sensor</name>
