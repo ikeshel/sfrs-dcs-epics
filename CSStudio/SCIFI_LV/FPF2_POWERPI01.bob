@@ -453,7 +453,7 @@ update_thermal(widget, pvs, ('PT1000 ROW0', 'PT1000 ROW1', 'PT1000 ROW2', 'PT100
         <color red="31" green="49" blue="67" />
       </background_color>
       <enabled>false</enabled>
-      <tooltip>Toggle CH00–CH03. Turns all off when all are on, otherwise turns all on. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
+      <tooltip>Toggle CH00–CH03. Turns all off when all are on, otherwise turns all on. Waits 500 ms between channel commands. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
       <scripts>
         <script file="EmbeddedPy" check_connections="false">
           <text>from org.csstudio.display.builder.runtime.script import ValueUtil
@@ -465,9 +465,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -486,9 +488,16 @@ def row_action(inputs):
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
 
-channels, target = row_action(pvs)
-widget.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
-widget.propEnabled().setValue(bool(channels))
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+
+show_row_state(widget, pvs)
 </text>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH00</pv_name>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH01</pv_name>
@@ -511,9 +520,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -531,21 +542,65 @@ def row_action(inputs):
         return [], 0
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
-from java.lang import Exception as JavaException
+
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
-channels, target = row_action(ScriptUtil.getPVs(widget))
-if channels:
-    failed = []
-    for pv in channels:
+class RowSwitch(Runnable):
+    def __init__(self, button, channels, target):
+        self.button = button
+        self.channels = channels
+        self.target = target
+
+    def run(self):
+        button = self.button
+        failed = []
+        messages = []
         try:
-            pv.write(target)
-        except JavaException:
-            failed.append(pv.getName())
-    if failed:
-        ScriptUtil.showErrorDialog(widget, 'Could not write: ' + ', '.join(failed))
-else:
-    ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
+            for index, pv in enumerate(self.channels):
+                if index:
+                    Thread.sleep(500)
+                inputs = ScriptUtil.getPVs(button)
+                if pv not in inputs:
+                    return
+                if self.target and not thermal_clear(inputs):
+                    messages.append('Thermal trip or trip status unavailable. Remaining ON commands were skipped.')
+                    break
+                try:
+                    pv.write(self.target)
+                except JavaException:
+                    failed.append(pv.getName())
+        finally:
+            button.clearUserData(ROW_SWITCHING)
+            inputs = ScriptUtil.getPVs(button)
+            if inputs:
+                show_row_state(button, inputs)
+
+        if failed:
+            messages.append('Could not write: ' + ', '.join(failed))
+        if messages and inputs:
+            ScriptUtil.showErrorDialog(button, '\n'.join(messages))
+
+if not widget.getUserData(ROW_SWITCHING):
+    inputs = ScriptUtil.getPVs(widget)
+    channels, target = row_action(inputs)
+    if channels:
+        # Keep Phoebus's display-script executor free for live readbacks.
+        worker = Thread(RowSwitch(widget, channels, target), 'PowerPi row switching')
+        worker.setDaemon(True)
+        widget.setUserData(ROW_SWITCHING, True)
+        show_row_state(widget, inputs)
+        worker.start()
+    else:
+        ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
 </text>
           </script>
         </action>
@@ -1105,7 +1160,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
         <color red="31" green="49" blue="67" />
       </background_color>
       <enabled>false</enabled>
-      <tooltip>Toggle CH04–CH07. Turns all off when all are on, otherwise turns all on. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
+      <tooltip>Toggle CH04–CH07. Turns all off when all are on, otherwise turns all on. Waits 500 ms between channel commands. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
       <scripts>
         <script file="EmbeddedPy" check_connections="false">
           <text>from org.csstudio.display.builder.runtime.script import ValueUtil
@@ -1117,9 +1172,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -1138,9 +1195,16 @@ def row_action(inputs):
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
 
-channels, target = row_action(pvs)
-widget.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
-widget.propEnabled().setValue(bool(channels))
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+
+show_row_state(widget, pvs)
 </text>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH04</pv_name>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH05</pv_name>
@@ -1163,9 +1227,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -1183,21 +1249,65 @@ def row_action(inputs):
         return [], 0
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
-from java.lang import Exception as JavaException
+
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
-channels, target = row_action(ScriptUtil.getPVs(widget))
-if channels:
-    failed = []
-    for pv in channels:
+class RowSwitch(Runnable):
+    def __init__(self, button, channels, target):
+        self.button = button
+        self.channels = channels
+        self.target = target
+
+    def run(self):
+        button = self.button
+        failed = []
+        messages = []
         try:
-            pv.write(target)
-        except JavaException:
-            failed.append(pv.getName())
-    if failed:
-        ScriptUtil.showErrorDialog(widget, 'Could not write: ' + ', '.join(failed))
-else:
-    ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
+            for index, pv in enumerate(self.channels):
+                if index:
+                    Thread.sleep(500)
+                inputs = ScriptUtil.getPVs(button)
+                if pv not in inputs:
+                    return
+                if self.target and not thermal_clear(inputs):
+                    messages.append('Thermal trip or trip status unavailable. Remaining ON commands were skipped.')
+                    break
+                try:
+                    pv.write(self.target)
+                except JavaException:
+                    failed.append(pv.getName())
+        finally:
+            button.clearUserData(ROW_SWITCHING)
+            inputs = ScriptUtil.getPVs(button)
+            if inputs:
+                show_row_state(button, inputs)
+
+        if failed:
+            messages.append('Could not write: ' + ', '.join(failed))
+        if messages and inputs:
+            ScriptUtil.showErrorDialog(button, '\n'.join(messages))
+
+if not widget.getUserData(ROW_SWITCHING):
+    inputs = ScriptUtil.getPVs(widget)
+    channels, target = row_action(inputs)
+    if channels:
+        # Keep Phoebus's display-script executor free for live readbacks.
+        worker = Thread(RowSwitch(widget, channels, target), 'PowerPi row switching')
+        worker.setDaemon(True)
+        widget.setUserData(ROW_SWITCHING, True)
+        show_row_state(widget, inputs)
+        worker.start()
+    else:
+        ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
 </text>
           </script>
         </action>
@@ -1757,7 +1867,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
         <color red="31" green="49" blue="67" />
       </background_color>
       <enabled>false</enabled>
-      <tooltip>Toggle CH08–CH11. Turns all off when all are on, otherwise turns all on. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
+      <tooltip>Toggle CH08–CH11. Turns all off when all are on, otherwise turns all on. Waits 500 ms between channel commands. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
       <scripts>
         <script file="EmbeddedPy" check_connections="false">
           <text>from org.csstudio.display.builder.runtime.script import ValueUtil
@@ -1769,9 +1879,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -1790,9 +1902,16 @@ def row_action(inputs):
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
 
-channels, target = row_action(pvs)
-widget.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
-widget.propEnabled().setValue(bool(channels))
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+
+show_row_state(widget, pvs)
 </text>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH08</pv_name>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH09</pv_name>
@@ -1815,9 +1934,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -1835,21 +1956,65 @@ def row_action(inputs):
         return [], 0
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
-from java.lang import Exception as JavaException
+
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
-channels, target = row_action(ScriptUtil.getPVs(widget))
-if channels:
-    failed = []
-    for pv in channels:
+class RowSwitch(Runnable):
+    def __init__(self, button, channels, target):
+        self.button = button
+        self.channels = channels
+        self.target = target
+
+    def run(self):
+        button = self.button
+        failed = []
+        messages = []
         try:
-            pv.write(target)
-        except JavaException:
-            failed.append(pv.getName())
-    if failed:
-        ScriptUtil.showErrorDialog(widget, 'Could not write: ' + ', '.join(failed))
-else:
-    ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
+            for index, pv in enumerate(self.channels):
+                if index:
+                    Thread.sleep(500)
+                inputs = ScriptUtil.getPVs(button)
+                if pv not in inputs:
+                    return
+                if self.target and not thermal_clear(inputs):
+                    messages.append('Thermal trip or trip status unavailable. Remaining ON commands were skipped.')
+                    break
+                try:
+                    pv.write(self.target)
+                except JavaException:
+                    failed.append(pv.getName())
+        finally:
+            button.clearUserData(ROW_SWITCHING)
+            inputs = ScriptUtil.getPVs(button)
+            if inputs:
+                show_row_state(button, inputs)
+
+        if failed:
+            messages.append('Could not write: ' + ', '.join(failed))
+        if messages and inputs:
+            ScriptUtil.showErrorDialog(button, '\n'.join(messages))
+
+if not widget.getUserData(ROW_SWITCHING):
+    inputs = ScriptUtil.getPVs(widget)
+    channels, target = row_action(inputs)
+    if channels:
+        # Keep Phoebus's display-script executor free for live readbacks.
+        worker = Thread(RowSwitch(widget, channels, target), 'PowerPi row switching')
+        worker.setDaemon(True)
+        widget.setUserData(ROW_SWITCHING, True)
+        show_row_state(widget, inputs)
+        worker.start()
+    else:
+        ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
 </text>
           </script>
         </action>
@@ -2409,7 +2574,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
         <color red="31" green="49" blue="67" />
       </background_color>
       <enabled>false</enabled>
-      <tooltip>Toggle CH12–CH15. Turns all off when all are on, otherwise turns all on. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
+      <tooltip>Toggle CH12–CH15. Turns all off when all are on, otherwise turns all on. Waits 500 ms between channel commands. Only OFF commands are available during a thermal trip or while trip status is unavailable.</tooltip>
       <scripts>
         <script file="EmbeddedPy" check_connections="false">
           <text>from org.csstudio.display.builder.runtime.script import ValueUtil
@@ -2421,9 +2586,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -2442,9 +2609,16 @@ def row_action(inputs):
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
 
-channels, target = row_action(pvs)
-widget.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
-widget.propEnabled().setValue(bool(channels))
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+
+show_row_state(widget, pvs)
 </text>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH12</pv_name>
           <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH13</pv_name>
@@ -2467,9 +2641,11 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')]
+    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
@@ -2487,21 +2663,65 @@ def row_action(inputs):
         return [], 0
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
-from java.lang import Exception as JavaException
+
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
+from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
-channels, target = row_action(ScriptUtil.getPVs(widget))
-if channels:
-    failed = []
-    for pv in channels:
+class RowSwitch(Runnable):
+    def __init__(self, button, channels, target):
+        self.button = button
+        self.channels = channels
+        self.target = target
+
+    def run(self):
+        button = self.button
+        failed = []
+        messages = []
         try:
-            pv.write(target)
-        except JavaException:
-            failed.append(pv.getName())
-    if failed:
-        ScriptUtil.showErrorDialog(widget, 'Could not write: ' + ', '.join(failed))
-else:
-    ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
+            for index, pv in enumerate(self.channels):
+                if index:
+                    Thread.sleep(500)
+                inputs = ScriptUtil.getPVs(button)
+                if pv not in inputs:
+                    return
+                if self.target and not thermal_clear(inputs):
+                    messages.append('Thermal trip or trip status unavailable. Remaining ON commands were skipped.')
+                    break
+                try:
+                    pv.write(self.target)
+                except JavaException:
+                    failed.append(pv.getName())
+        finally:
+            button.clearUserData(ROW_SWITCHING)
+            inputs = ScriptUtil.getPVs(button)
+            if inputs:
+                show_row_state(button, inputs)
+
+        if failed:
+            messages.append('Could not write: ' + ', '.join(failed))
+        if messages and inputs:
+            ScriptUtil.showErrorDialog(button, '\n'.join(messages))
+
+if not widget.getUserData(ROW_SWITCHING):
+    inputs = ScriptUtil.getPVs(widget)
+    channels, target = row_action(inputs)
+    if channels:
+        # Keep Phoebus's display-script executor free for live readbacks.
+        worker = Thread(RowSwitch(widget, channels, target), 'PowerPi row switching')
+        worker.setDaemon(True)
+        widget.setUserData(ROW_SWITCHING, True)
+        show_row_state(widget, inputs)
+        worker.start()
+    else:
+        ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
 </text>
           </script>
         </action>

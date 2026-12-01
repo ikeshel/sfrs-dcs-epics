@@ -91,9 +91,11 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*{POWERPI_OFF
 
 # Recheck the latest channel values once per second as well as on every monitor update.
 ROW_STATE = THERMAL_VALUES + f"""\
+ROW_SWITCHING = 'powerpi_row_switching'
 
 def channel_pvs(pvs):
-    return [pv for pv in pvs if pv.getName().startswith({FPF2_ENABLE_CA!r})]
+    return sorted((pv for pv in pvs if pv.getName().startswith({FPF2_ENABLE_CA!r})),
+                  key=lambda pv: pv.getName())
 
 def thermal_clear(pvs):
     trips = next((pv for pv in pvs if pv.getName() == {ROW_TRIPS_PV!r}), None)
@@ -111,31 +113,73 @@ def row_action(inputs):
         return [], 0
     target = 0 if all(ValueUtil.getInt(pv.read()) == 1 for pv in channels) else 1
     return channels, target
+
+def show_row_state(button, inputs):
+    if button.getUserData(ROW_SWITCHING):
+        button.propText().setValue('SWITCHING')
+        button.propEnabled().setValue(False)
+    else:
+        channels, target = row_action(inputs)
+        button.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
+        button.propEnabled().setValue(bool(channels))
 """
 
 ROW_STATUS = ROW_STATE + """\
 
-channels, target = row_action(pvs)
-widget.propText().setValue(('ALL ON' if target else 'ALL OFF') if channels else 'UNAVAILABLE')
-widget.propEnabled().setValue(bool(channels))
+show_row_state(widget, pvs)
 """
 
 ROW_TOGGLE = ROW_STATE + """\
-from java.lang import Exception as JavaException
+from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
-channels, target = row_action(ScriptUtil.getPVs(widget))
-if channels:
-    failed = []
-    for pv in channels:
+class RowSwitch(Runnable):
+    def __init__(self, button, channels, target):
+        self.button = button
+        self.channels = channels
+        self.target = target
+
+    def run(self):
+        button = self.button
+        failed = []
+        messages = []
         try:
-            pv.write(target)
-        except JavaException:
-            failed.append(pv.getName())
-    if failed:
-        ScriptUtil.showErrorDialog(widget, 'Could not write: ' + ', '.join(failed))
-else:
-    ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
+            for index, pv in enumerate(self.channels):
+                if index:
+                    Thread.sleep(500)
+                inputs = ScriptUtil.getPVs(button)
+                if pv not in inputs:
+                    return
+                if self.target and not thermal_clear(inputs):
+                    messages.append('Thermal trip or trip status unavailable. Remaining ON commands were skipped.')
+                    break
+                try:
+                    pv.write(self.target)
+                except JavaException:
+                    failed.append(pv.getName())
+        finally:
+            button.clearUserData(ROW_SWITCHING)
+            inputs = ScriptUtil.getPVs(button)
+            if inputs:
+                show_row_state(button, inputs)
+
+        if failed:
+            messages.append('Could not write: ' + ', '.join(failed))
+        if messages and inputs:
+            ScriptUtil.showErrorDialog(button, '\\n'.join(messages))
+
+if not widget.getUserData(ROW_SWITCHING):
+    inputs = ScriptUtil.getPVs(widget)
+    channels, target = row_action(inputs)
+    if channels:
+        # Keep Phoebus's display-script executor free for live readbacks.
+        worker = Thread(RowSwitch(widget, channels, target), 'PowerPi row switching')
+        worker.setDaemon(True)
+        widget.setUserData(ROW_SWITCHING, True)
+        show_row_state(widget, inputs)
+        worker.start()
+    else:
+        ScriptUtil.showErrorDialog(widget, 'Row controls are unavailable. Check the channel PV connections.')
 """
 
 THERMAL_MONITOR = THERMAL_VALUES + r"""
@@ -389,6 +433,7 @@ def powerpi_row_toggle(root, channels, x, y):
     prop(node, "enabled", False)
     prop(node, "tooltip", f"Toggle CH{first:02d}–CH{last:02d}. "
          "Turns all off when all are on, otherwise turns all on. "
+         "Waits 500 ms between channel commands. "
          "Only OFF commands are available during a thermal trip or while trip status is unavailable.")
 
     monitor_pvs(node, ROW_STATUS, (
