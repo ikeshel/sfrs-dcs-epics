@@ -1,27 +1,130 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <display version="2.0.0">
-  <name>FPF2:POWERPI01</name>
+  <name>$(POWERPI_CHAMBER):$(POWERPI_NAME)</name>
   <width>1021</width>
   <height>1110</height>
   <grid_visible>false</grid_visible>
   <background_color>
     <color red="240" green="244" blue="248" />
   </background_color>
-  <widget type="label" version="2.0.0">
-    <name>Title</name>
+  <macros>
+    <POWERPI_CHAMBER>$(POWERPI_CHAMBER=FPF2)</POWERPI_CHAMBER>
+    <POWERPI_NAME>$(POWERPI_NAME=POWERPI01)</POWERPI_NAME>
+    <POWERPI_ROW0>$(POWERPI_ROW0=SCIFI1)</POWERPI_ROW0>
+    <POWERPI_ROW1>$(POWERPI_ROW1=SCIFI2)</POWERPI_ROW1>
+    <POWERPI_ROW2>$(POWERPI_ROW2=Reserved)</POWERPI_ROW2>
+    <POWERPI_ROW3>$(POWERPI_ROW3=Reserved)</POWERPI_ROW3>
+  </macros>
+  <widget type="action_button" version="3.0.0">
+    <name>Select PowerPi</name>
     <x>24</x>
     <y>18</y>
-    <width>781</width>
+    <width>272</width>
     <height>36</height>
-    <text>FPF2  /  POWERPI01</text>
+    <text>$(POWERPI_CHAMBER)  /  $(POWERPI_NAME)</text>
     <font>
-      <font family="Liberation Sans" size="26.0" style="BOLD" />
+      <font family="Liberation Sans" size="20.0" style="BOLD" />
     </font>
     <foreground_color>
-      <color red="31" green="49" blue="67" />
+      <color red="255" green="255" blue="255" />
     </foreground_color>
-    <horizontal_alignment>0</horizontal_alignment>
-    <vertical_alignment>1</vertical_alignment>
+    <background_color>
+      <color red="31" green="49" blue="67" />
+    </background_color>
+    <tooltip>Select a PowerPi front panel</tooltip>
+    <actions>
+      <action type="open_display">
+        <description>FPF2  /  POWERPI01</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FPF2</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI01</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FPF3  /  POWERPI02</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FPF3</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI02</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>Reserved</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FPF4  /  POWERPI03</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FPF4</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI03</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FMF1  /  POWERPI04</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FMF1</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI04</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FMF2  /  POWERPI05</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FMF2</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI05</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FMF3  /  POWERPI06</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FMF3</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI06</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>Reserved</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+      <action type="open_display">
+        <description>FHF1  /  POWERPI07</description>
+        <file>FPF2_POWERPI01.bob</file>
+        <macros>
+          <POWERPI_CHAMBER>FHF1</POWERPI_CHAMBER>
+          <POWERPI_NAME>POWERPI07</POWERPI_NAME>
+          <POWERPI_ROW0>SCIFI1</POWERPI_ROW0>
+          <POWERPI_ROW1>SCIFI2</POWERPI_ROW1>
+          <POWERPI_ROW2>SCIFI3</POWERPI_ROW2>
+          <POWERPI_ROW3>Reserved</POWERPI_ROW3>
+        </macros>
+        <target>replace</target>
+      </action>
+    </actions>
   </widget>
   <widget type="bool_button" version="2.0.0">
     <name>Panel LED dark mode toggle</name>
@@ -29,7 +132,7 @@
     <y>20</y>
     <width>180</width>
     <height>32</height>
-    <pv_name>jackie://SFRS:FPF2:POWERPI01:PANEL:DARK_MODE</pv_name>
+    <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PANEL:DARK_MODE</pv_name>
     <tooltip>Turn Dark mode on to switch off all front-panel button LEDs.
 $(pv_name)
 $(pv_value)</tooltip>
@@ -112,7 +215,7 @@ $(pv_value)</tooltip>
       <y>38</y>
       <width>195</width>
       <height>34</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:BME280:PRESSURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):BME280:PRESSURE</pv_name>
       <format>1</format>
       <precision>2</precision>
       <show_units>true</show_units>
@@ -150,7 +253,7 @@ $(pv_value)</tooltip>
       <y>38</y>
       <width>195</width>
       <height>34</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:BME280:HUMIDITY</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):BME280:HUMIDITY</pv_name>
       <format>1</format>
       <precision>2</precision>
       <show_units>true</show_units>
@@ -204,7 +307,7 @@ $(pv_value)</tooltip>
       <y>38</y>
       <width>96</width>
       <height>34</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:BME280:TEMPERATURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):BME280:TEMPERATURE</pv_name>
       <format>1</format>
       <precision>2</precision>
       <show_units>true</show_units>
@@ -340,29 +443,29 @@ def update_thermal(widget, pvs, sensor_names, displayed_sensors, buttons):
 
 update_thermal(widget, pvs, ('PT1000 ROW0', 'PT1000 ROW1', 'PT1000 ROW2', 'PT1000 ROW3', 'BME280'), ((0, 'PT1000 ROW0 temperature'), (1, 'PT1000 ROW1 temperature'), (2, 'PT1000 ROW2 temperature'), (3, 'PT1000 ROW3 temperature'), (4, 'Temperature')), ('CH00 toggle', 'CH01 toggle', 'CH02 toggle', 'CH03 toggle', 'CH04 toggle', 'CH05 toggle', 'CH06 toggle', 'CH07 toggle', 'CH08 toggle', 'CH09 toggle', 'CH10 toggle', 'CH11 toggle', 'CH12 toggle', 'CH13 toggle', 'CH14 toggle', 'CH15 toggle'))
 </text>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:LIMITS</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW0:TEMPERATURE</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW1:TEMPERATURE</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW2:TEMPERATURE</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW3:TEMPERATURE</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:BME280:TEMPERATURE</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH00</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH01</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH02</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH03</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH04</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH05</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH06</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH07</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH08</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH09</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH10</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH11</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH12</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH13</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH14</pv_name>
-        <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH15</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:LIMITS</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW0:TEMPERATURE</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW1:TEMPERATURE</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW2:TEMPERATURE</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW3:TEMPERATURE</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):BME280:TEMPERATURE</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH00</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH01</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH02</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH03</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH04</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH05</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH06</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH07</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH08</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH09</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH10</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH11</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH12</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH13</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH14</pv_name>
+        <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH15</pv_name>
       </script>
     </scripts>
   </widget>
@@ -399,7 +502,7 @@ update_thermal(widget, pvs, ('PT1000 ROW0', 'PT1000 ROW1', 'PT1000 ROW2', 'PT100
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>SCIFI1  ·  CH00–CH03</name>
+    <name>$(POWERPI_ROW0)  ·  CH00–CH03</name>
     <x>24</x>
     <y>234</y>
     <width>973</width>
@@ -426,7 +529,7 @@ update_thermal(widget, pvs, ('PT1000 ROW0', 'PT1000 ROW1', 'PT1000 ROW2', 'PT100
       <y>8</y>
       <width>941</width>
       <height>24</height>
-      <text>SCIFI1  ·  CH00–CH03</text>
+      <text>$(POWERPI_ROW0)  ·  CH00–CH03</text>
       <font>
         <font family="Liberation Sans" size="16.0" style="BOLD" />
       </font>
@@ -465,14 +568,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -499,11 +603,11 @@ def show_row_state(button, inputs):
 
 show_row_state(widget, pvs)
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH00</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH01</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH02</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH03</pv_name>
-          <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH00</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH01</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH02</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH03</pv_name>
+          <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`</pv_name>
           <pv_name>sys://time</pv_name>
         </script>
       </scripts>
@@ -520,14 +624,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -612,7 +717,7 @@ if not widget.getUserData(ROW_SWITCHING):
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH00</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH00</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -647,7 +752,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH00`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH00` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH00`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH00`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH00`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH00` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH00`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH00`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -663,7 +768,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH00
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH00
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -672,9 +777,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH00</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH00</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 1–6
+      <tooltip>Front-panel button S1
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -712,7 +817,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH00</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH00</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -723,7 +828,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH01</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH01</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -758,7 +863,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH01`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH01` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH01`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH01`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH01`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH01` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH01`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH01`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -774,7 +879,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH01
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH01
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -783,9 +888,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH01</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH01</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 7–8
+      <tooltip>Front-panel button S2
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -823,7 +928,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH01</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH01</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -834,7 +939,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>58</y>
       <width>116</width>
       <height>37</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW0:TEMPERATURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW0:TEMPERATURE</pv_name>
       <format>1</format>
       <precision>1</precision>
       <show_units>true</show_units>
@@ -872,7 +977,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH02</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH02</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -907,7 +1012,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH02`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH02` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH02`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH02`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH02`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH02` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH02`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH02`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -923,7 +1028,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH02
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH02
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -932,9 +1037,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH02</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH02</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 9–14
+      <tooltip>Front-panel button S3
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -972,7 +1077,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH02</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH02</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -983,7 +1088,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH03</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH03</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -1018,7 +1123,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH03`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH03` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH03`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH03`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH03`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH03` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH03`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH03`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -1034,7 +1139,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH03
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH03
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -1043,9 +1148,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH03</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH03</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 15–16
+      <tooltip>Front-panel button S4
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -1083,7 +1188,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH03</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH03</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -1106,7 +1211,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>SCIFI2  ·  CH04–CH07</name>
+    <name>$(POWERPI_ROW1)  ·  CH04–CH07</name>
     <x>24</x>
     <y>374</y>
     <width>973</width>
@@ -1133,7 +1238,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>8</y>
       <width>941</width>
       <height>24</height>
-      <text>SCIFI2  ·  CH04–CH07</text>
+      <text>$(POWERPI_ROW1)  ·  CH04–CH07</text>
       <font>
         <font family="Liberation Sans" size="16.0" style="BOLD" />
       </font>
@@ -1172,14 +1277,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -1206,11 +1312,11 @@ def show_row_state(button, inputs):
 
 show_row_state(widget, pvs)
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH04</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH05</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH06</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH07</pv_name>
-          <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH04</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH05</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH06</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH07</pv_name>
+          <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`</pv_name>
           <pv_name>sys://time</pv_name>
         </script>
       </scripts>
@@ -1227,14 +1333,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -1319,7 +1426,7 @@ if not widget.getUserData(ROW_SWITCHING):
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH04</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH04</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -1354,7 +1461,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH04`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH04` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH04`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH04`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH04`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH04` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH04`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH04`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -1370,7 +1477,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH04
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH04
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -1379,9 +1486,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH04</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH04</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 1–6
+      <tooltip>Front-panel button S5
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -1419,7 +1526,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH04</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH04</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -1430,7 +1537,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH05</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH05</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -1465,7 +1572,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH05`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH05` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH05`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH05`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH05`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH05` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH05`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH05`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -1481,7 +1588,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH05
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH05
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -1490,9 +1597,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH05</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH05</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 7–8
+      <tooltip>Front-panel button S6
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -1530,7 +1637,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH05</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH05</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -1541,7 +1648,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>58</y>
       <width>116</width>
       <height>37</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW1:TEMPERATURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW1:TEMPERATURE</pv_name>
       <format>1</format>
       <precision>1</precision>
       <show_units>true</show_units>
@@ -1579,7 +1686,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH06</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH06</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -1614,7 +1721,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH06`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH06` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH06`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH06`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH06`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH06` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH06`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH06`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -1630,7 +1737,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH06
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH06
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -1639,9 +1746,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH06</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH06</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 9–14
+      <tooltip>Front-panel button S7
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -1679,7 +1786,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH06</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH06</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -1690,7 +1797,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH07</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH07</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -1725,7 +1832,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH07`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH07` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH07`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH07`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH07`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH07` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH07`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH07`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -1741,7 +1848,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH07
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH07
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -1750,9 +1857,9 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH07</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH07</pv_name>
       <enabled>false</enabled>
-      <tooltip>Boards 15–16
+      <tooltip>Front-panel button S8
 $(pv_name)
 $(pv_value)</tooltip>
       <bit>0</bit>
@@ -1790,7 +1897,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH07</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH07</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -1813,7 +1920,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Reserved  ·  CH08–CH11</name>
+    <name>$(POWERPI_ROW2)  ·  CH08–CH11</name>
     <x>24</x>
     <y>514</y>
     <width>973</width>
@@ -1840,7 +1947,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>8</y>
       <width>941</width>
       <height>24</height>
-      <text>Reserved  ·  CH08–CH11</text>
+      <text>$(POWERPI_ROW2)  ·  CH08–CH11</text>
       <font>
         <font family="Liberation Sans" size="16.0" style="BOLD" />
       </font>
@@ -1879,14 +1986,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -1913,11 +2021,11 @@ def show_row_state(button, inputs):
 
 show_row_state(widget, pvs)
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH08</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH09</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH10</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH11</pv_name>
-          <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH08</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH09</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH10</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH11</pv_name>
+          <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`</pv_name>
           <pv_name>sys://time</pv_name>
         </script>
       </scripts>
@@ -1934,14 +2042,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -2026,7 +2135,7 @@ if not widget.getUserData(ROW_SWITCHING):
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH08</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH08</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2061,7 +2170,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH08`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH08` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH08`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH08`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH08`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH08` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH08`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH08`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2077,7 +2186,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH08
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH08
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2086,7 +2195,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH08</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH08</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S9
 $(pv_name)
@@ -2126,7 +2235,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH08</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH08</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2137,7 +2246,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH09</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH09</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2172,7 +2281,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH09`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH09` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH09`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH09`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH09`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH09` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH09`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH09`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2188,7 +2297,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH09
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH09
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2197,7 +2306,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH09</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH09</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S10
 $(pv_name)
@@ -2237,7 +2346,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH09</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH09</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2248,7 +2357,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>58</y>
       <width>116</width>
       <height>37</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW2:TEMPERATURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW2:TEMPERATURE</pv_name>
       <format>1</format>
       <precision>1</precision>
       <show_units>true</show_units>
@@ -2286,7 +2395,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH10</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH10</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2321,7 +2430,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH10`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH10` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH10`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH10`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH10`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH10` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH10`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH10`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2337,7 +2446,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH10
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH10
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2346,7 +2455,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH10</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH10</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S11
 $(pv_name)
@@ -2386,7 +2495,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH10</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH10</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2397,7 +2506,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH11</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH11</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2432,7 +2541,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH11`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH11` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH11`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH11`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH11`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH11` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH11`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH11`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2448,7 +2557,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH11
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH11
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2457,7 +2566,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH11</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH11</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S12
 $(pv_name)
@@ -2497,7 +2606,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH11</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH11</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2520,7 +2629,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
     <vertical_alignment>1</vertical_alignment>
   </widget>
   <widget type="group" version="3.0.0">
-    <name>Reserved  ·  CH12–CH15</name>
+    <name>$(POWERPI_ROW3)  ·  CH12–CH15</name>
     <x>24</x>
     <y>654</y>
     <width>973</width>
@@ -2547,7 +2656,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>8</y>
       <width>941</width>
       <height>24</height>
-      <text>Reserved  ·  CH12–CH15</text>
+      <text>$(POWERPI_ROW3)  ·  CH12–CH15</text>
       <font>
         <font family="Liberation Sans" size="16.0" style="BOLD" />
       </font>
@@ -2586,14 +2695,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -2620,11 +2730,11 @@ def show_row_state(button, inputs):
 
 show_row_state(widget, pvs)
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH12</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH13</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH14</pv_name>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH15</pv_name>
-          <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH12</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH13</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH14</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH15</pv_name>
+          <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`</pv_name>
           <pv_name>sys://time</pv_name>
         </script>
       </scripts>
@@ -2641,14 +2751,15 @@ def verified(value):
 
 def trip_mask(value):
     return ValueUtil.getLong(value) if isinstance(value, VNumber) and verified(value) else None
+from org.phoebus.framework.macros import MacroHandler
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith('jackie://SFRS:FPF2:POWERPI01:ENABLE:CH')),
+def channel_pvs(pvs, enable_prefix=MacroHandler.replace(widget.getMacrosOrProperties(), 'jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH')):
+    return sorted((pv for pv in pvs if pv.getName().startswith(enable_prefix)),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == '=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:FPF2:POWERPI01:TEMPERATURE:TRIPS`'), None)
+def thermal_clear(pvs, trip_pv=MacroHandler.replace(widget.getMacrosOrProperties(), '=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`) &gt;= 3 ? -1 : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):TEMPERATURE:TRIPS`')):
+    trips = next((pv for pv in pvs if pv.getName() == trip_pv), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -2733,7 +2844,7 @@ if not widget.getUserData(ROW_SWITCHING):
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH12</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH12</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2768,7 +2879,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH12`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH12` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH12`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH12`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH12`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH12` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH12`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH12`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2784,7 +2895,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH12
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH12
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2793,7 +2904,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH12</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH12</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S13
 $(pv_name)
@@ -2833,7 +2944,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH12</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH12</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2844,7 +2955,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH13</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH13</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -2879,7 +2990,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH13`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH13` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH13`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH13`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH13`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH13` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH13`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH13`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -2895,7 +3006,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH13
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH13
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -2904,7 +3015,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH13</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH13</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S14
 $(pv_name)
@@ -2944,7 +3055,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH13</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH13</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -2955,7 +3066,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>58</y>
       <width>116</width>
       <height>37</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:PT1000:ROW3:TEMPERATURE</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):PT1000:ROW3:TEMPERATURE</pv_name>
       <format>1</format>
       <precision>1</precision>
       <show_units>true</show_units>
@@ -2993,7 +3104,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH14</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH14</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -3028,7 +3139,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH14`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH14` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH14`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH14`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH14`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH14` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH14`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH14`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -3044,7 +3155,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH14
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH14
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -3053,7 +3164,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH14</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH14</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S15
 $(pv_name)
@@ -3093,7 +3204,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH14</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH14</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -3104,7 +3215,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
       <y>36</y>
       <width>16</width>
       <height>16</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH15</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH15</pv_name>
       <border_alarm_sensitive>true</border_alarm_sensitive>
       <square>true</square>
       <tooltip>12 V rail readback
@@ -3139,7 +3250,7 @@ $(pv_value)</tooltip>
       <y>33</y>
       <width>95</width>
       <height>22</height>
-      <pv_name>=highestSeverity(`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH15`) &gt;= 3 || (`jackie://SFRS:FPF2:POWERPI01:CURRENT:CH15` != `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH15`) ? "non" : `jackie://SFRS:FPF2:POWERPI01:CURRENT:CH15`</pv_name>
+      <pv_name>=highestSeverity(`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH15`) &gt;= 3 || (`jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH15` != `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH15`) ? "non" : `jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH15`</pv_name>
       <format>0</format>
       <precision>3</precision>
       <show_units>false</show_units>
@@ -3155,7 +3266,7 @@ $(pv_value)</tooltip>
         <color red="240" green="244" blue="248" />
       </background_color>
       <tooltip>IOC current readback in amperes
-jackie://SFRS:FPF2:POWERPI01:CURRENT:CH15
+jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):CURRENT:CH15
 $(pv_value)</tooltip>
     </widget>
     <widget type="bool_button" version="2.0.0">
@@ -3164,7 +3275,7 @@ $(pv_value)</tooltip>
       <y>58</y>
       <width>153</width>
       <height>57</height>
-      <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE:CH15</pv_name>
+      <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE:CH15</pv_name>
       <enabled>false</enabled>
       <tooltip>Front-panel button S16
 $(pv_name)
@@ -3204,7 +3315,7 @@ flash = WidgetColor(*flash_rgb)
 widget.propOnColor().setValue(WidgetColor(*(133, 222, 151)) if confirmed else flash)
 widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69)))
 </text>
-          <pv_name>jackie://SFRS:FPF2:POWERPI01:ENABLE_RBV:CH15</pv_name>
+          <pv_name>jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):ENABLE_RBV:CH15</pv_name>
           <pv_name>sim://ramp(0,1,0.5)</pv_name>
         </script>
       </scripts>
@@ -3262,7 +3373,7 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*(179, 58, 69
     <y>830</y>
     <width>949</width>
     <height>244</height>
-    <file>../../plots/powerpi01_pt1000.plt</file>
+    <file>../../plots/powerpi_temperature.plt</file>
     <show_toolbar>false</show_toolbar>
   </widget>
 </display>

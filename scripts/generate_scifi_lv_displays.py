@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Phoebus LV panels for the SCIFI detectors and FPF2 PowerPi."""
+"""Generate Phoebus LV panels for the SCIFI detectors and PowerPi fleet."""
 
 import csv
 from pathlib import Path
@@ -10,8 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "CSStudio" / "SCIFI_LV"
 # Use the Phoebus Jackie CA provider for discovery of the PowerPi IOC.
 FPF2_POWERPI_CA = "jackie://SFRS:FPF2:POWERPI01:"
-FPF2_ENABLE_CA = f"{FPF2_POWERPI_CA}ENABLE:CH"
 FPF2_POWERPI_DISPLAY = "FPF2_POWERPI01.bob"
+FLEET_POWERPI_CA = "jackie://SFRS:$(POWERPI_CHAMBER):$(POWERPI_NAME):"
+# Chamber, host, and number of assigned four-channel detector rows.
+POWERPI_FLEET = (
+    ("FPF2", "POWERPI01", 2),
+    ("FPF3", "POWERPI02", 1),
+    ("FPF4", "POWERPI03", 2),
+    ("FMF1", "POWERPI04", 2),
+    ("FMF2", "POWERPI05", 2),
+    ("FMF3", "POWERPI06", 2),
+    ("FHF1", "POWERPI07", 3),
+)
 # PowerPi channel distribution assigns one front-panel channel per board group.
 FPF2_ENABLE_CHANNELS = {1: range(4), 2: range(4, 8)}
 BOARD_GROUPS = ("1–6", "7–8", "9–14", "15–16")
@@ -48,17 +58,9 @@ POWERPI_ROW_WIDTH = 32 + 5 * (POWERPI_TOGGLE_WIDTH + POWERPI_COLUMN_GAP) + POWER
 POWERPI_ROW_REFRESH_PV = "sys://time"
 # A shared local PV alternates between 0 and 1 every 500 ms.
 POWERPI_BUTTON_FLASH_PV = "sim://ramp(0,1,0.5)"
-POWERPI_DARK_MODE_PV = f"{FPF2_POWERPI_CA}PANEL:DARK_MODE"
-POWERPI_TRIPS_PV = f"{FPF2_POWERPI_CA}TEMPERATURE:TRIPS"
-POWERPI_LIMITS_PV = f"{FPF2_POWERPI_CA}TEMPERATURE:LIMITS"
 POWERPI_THERMAL_HEIGHT = 68
 THERMAL_SENSORS = tuple(f"PT1000 ROW{row}" for row in range(4)) + ("BME280",)
 THERMAL_READBACKS = tuple(f"{sensor} temperature" for sensor in THERMAL_SENSORS[:4]) + ("Temperature",)
-THERMAL_INPUTS = tuple(f"{FPF2_POWERPI_CA}PT1000:ROW{row}:TEMPERATURE" for row in range(4)) + (
-    f"{FPF2_POWERPI_CA}BME280:TEMPERATURE",
-)
-# A disconnected trip PV still permits OFF commands in the row widget.
-ROW_TRIPS_PV = f"=highestSeverity(`{POWERPI_TRIPS_PV}`) >= 3 ? -1 : `{POWERPI_TRIPS_PV}`"
 
 THERMAL_VALUES = """\
 from org.csstudio.display.builder.runtime.script import ValueUtil
@@ -90,15 +92,15 @@ widget.propOffColor().setValue(flash if confirmed else WidgetColor(*{POWERPI_OFF
 """
 
 # Recheck the latest channel values once per second as well as on every monitor update.
-ROW_STATE = THERMAL_VALUES + f"""\
+ROW_STATE = """\
 ROW_SWITCHING = 'powerpi_row_switching'
 
-def channel_pvs(pvs):
-    return sorted((pv for pv in pvs if pv.getName().startswith({FPF2_ENABLE_CA!r})),
+def channel_pvs(pvs{enable_parameter}):
+    return sorted((pv for pv in pvs if pv.getName().startswith({enable_reference})),
                   key=lambda pv: pv.getName())
 
-def thermal_clear(pvs):
-    trips = next((pv for pv in pvs if pv.getName() == {ROW_TRIPS_PV!r}), None)
+def thermal_clear(pvs{trip_parameter}):
+    trips = next((pv for pv in pvs if pv.getName() == {trip_reference}), None)
     return trips is not None and trip_mask(trips.read()) == 0
 
 def writable_channels(channels):
@@ -124,12 +126,12 @@ def show_row_state(button, inputs):
         button.propEnabled().setValue(bool(channels))
 """
 
-ROW_STATUS = ROW_STATE + """\
+ROW_STATUS = """\
 
 show_row_state(widget, pvs)
 """
 
-ROW_TOGGLE = ROW_STATE + """\
+ROW_TOGGLE = """\
 from java.lang import Exception as JavaException, Runnable, Thread
 from org.csstudio.display.builder.runtime.script import ScriptUtil
 
@@ -380,9 +382,9 @@ def card_background(root, name, x, y, height, width=200):
     color(card, "background_color", WHITE)
 
 
-def powerpi_channel_readbacks(root, ch, x, y):
-    rail_pv = f"{FPF2_POWERPI_CA}ENABLE_RBV:{ch}"
-    current_pv = f"{FPF2_POWERPI_CA}CURRENT:{ch}"
+def powerpi_channel_readbacks(root, ch, x, y, pv_prefix):
+    rail_pv = f"{pv_prefix}ENABLE_RBV:{ch}"
+    current_pv = f"{pv_prefix}CURRENT:{ch}"
     status = widget(root, "led", f"{ch} output status", x, y + 3, 16, 16)
     prop(status, "pv_name", rail_pv)
     prop(status, "border_alarm_sensitive", True)
@@ -403,12 +405,12 @@ def powerpi_channel_readbacks(root, ch, x, y):
     prop(readback, "tooltip", f"IOC current readback in amperes\n{current_pv}\n$(pv_value)")
 
 
-def powerpi_channel(root, channel, caption, x, y):
+def powerpi_channel(root, channel, caption, x, y, pv_prefix):
     ch = f"CH{channel:02d}"
-    powerpi_channel_readbacks(root, ch, x, y - 25)
+    powerpi_channel_readbacks(root, ch, x, y - 25, pv_prefix)
     node = widget(root, "bool_button", f"{ch} toggle", x, y,
                   POWERPI_TOGGLE_WIDTH, POWERPI_TOGGLE_HEIGHT)
-    prop(node, "pv_name", f"{FPF2_ENABLE_CA}{channel:02d}")
+    prop(node, "pv_name", f"{pv_prefix}ENABLE:CH{channel:02d}")
     prop(node, "enabled", False)
     prop(node, "tooltip", f"{caption}\n$(pv_name)\n$(pv_value)")
     prop(node, "bit", 0)
@@ -422,10 +424,28 @@ def powerpi_channel(root, channel, caption, x, y):
     color(node, "foreground_color", (0, 0, 0))
     font(node, 20, True)
     monitor_pvs(node, POWERPI_BUTTON_COLOR,
-                (f"{FPF2_POWERPI_CA}ENABLE_RBV:{ch}", POWERPI_BUTTON_FLASH_PV))
+                (f"{pv_prefix}ENABLE_RBV:{ch}", POWERPI_BUTTON_FLASH_PV))
 
 
-def powerpi_row_toggle(root, channels, x, y):
+def row_state_script(pv_prefix, trip_readback):
+    enable = f"{pv_prefix}ENABLE:CH"
+    if "$(" not in pv_prefix:
+        return THERMAL_VALUES + ROW_STATE.format(
+            enable_parameter="", trip_parameter="", enable_reference=repr(enable),
+            trip_reference=repr(trip_readback),
+        )
+    # Resolve embedded names while Phoebus exposes widget to the script. The row
+    # switching worker still needs these names after that script invocation ends.
+    macro_import = "from org.phoebus.framework.macros import MacroHandler\n"
+    resolve = "MacroHandler.replace(widget.getMacrosOrProperties(), {!r})"
+    return THERMAL_VALUES + macro_import + ROW_STATE.format(
+        enable_parameter=", enable_prefix=" + resolve.format(enable),
+        trip_parameter=", trip_pv=" + resolve.format(trip_readback),
+        enable_reference="enable_prefix", trip_reference="trip_pv",
+    )
+
+
+def powerpi_row_toggle(root, channels, x, y, pv_prefix):
     first, last = channels[0], channels[-1]
     name = f"Row CH{first:02d}–CH{last:02d} toggle"
     node = button(root, name, "UNAVAILABLE", x, y, POWERPI_TOGGLE_WIDTH, INK,
@@ -436,20 +456,31 @@ def powerpi_row_toggle(root, channels, x, y):
          "Waits 500 ms between channel commands. "
          "Only OFF commands are available during a thermal trip or while trip status is unavailable.")
 
-    monitor_pvs(node, ROW_STATUS, (
-        *(f"{FPF2_ENABLE_CA}{channel:02d}" for channel in channels),
-        ROW_TRIPS_PV, POWERPI_ROW_REFRESH_PV,
+    trips = f"{pv_prefix}TEMPERATURE:TRIPS"
+    # A disconnected trip PV still permits OFF commands in the row widget.
+    trip_readback = f"=highestSeverity(`{trips}`) >= 3 ? -1 : `{trips}`"
+    row_state = row_state_script(pv_prefix, trip_readback)
+    monitor_pvs(node, row_state + ROW_STATUS, (
+        *(f"{pv_prefix}ENABLE:CH{channel:02d}" for channel in channels),
+        trip_readback, POWERPI_ROW_REFRESH_PV,
     ))
 
     action = ET.SubElement(ET.SubElement(node, "actions"), "action", type="execute")
     prop(action, "description", f"Toggle CH{first:02d}–CH{last:02d}")
     script = ET.SubElement(action, "script", file="EmbeddedPy")
-    prop(script, "text", ROW_TOGGLE)
+    prop(script, "text", row_state + ROW_TOGGLE)
 
 
-def powerpi_row(root, number, channels, x, y):
+def thermal_inputs(pv_prefix):
+    return tuple(f"{pv_prefix}PT1000:ROW{row}:TEMPERATURE" for row in range(4)) + (
+        f"{pv_prefix}BME280:TEMPERATURE",
+    )
+
+
+def powerpi_row(root, number, channels, x, y, pv_prefix=FPF2_POWERPI_CA, section=None):
     first, last = channels[0], channels[-1]
-    section = f"SCIFI{number}" if number else "Reserved"
+    if section is None:
+        section = f"SCIFI{number}" if number else "Reserved"
     title = f"{section}  ·  CH{first:02d}–CH{last:02d}"
     group = widget(root, "group", title, x, y, POWERPI_ROW_WIDTH, POWERPI_ROW_HEIGHT)
     prop(group, "style", 3)
@@ -457,7 +488,7 @@ def powerpi_row(root, number, channels, x, y):
     card_background(group, "Row background", 0, 0, POWERPI_ROW_HEIGHT, width=POWERPI_ROW_WIDTH)
     label(group, "Row title", title, 16, 8, POWERPI_ROW_WIDTH - 32, size=16, bold=True)
     control_y = POWERPI_CONTROL_Y
-    powerpi_row_toggle(group, channels, 16, control_y)
+    powerpi_row_toggle(group, channels, 16, control_y, pv_prefix)
     step = POWERPI_TOGGLE_WIDTH + POWERPI_COLUMN_GAP
     column_x = 16 + step
     for column, channel in enumerate(channels):
@@ -465,7 +496,7 @@ def powerpi_row(root, number, channels, x, y):
             row = first // len(BOARD_GROUPS)
             label(root, "PT1000 label", "PT1000", x + column_x, y + control_y - 23,
                   POWERPI_TEMP_WIDTH, height=20, size=13, centered=True, foreground=MUTED)
-            numeric_readback(group, THERMAL_READBACKS[row], THERMAL_INPUTS[row], column_x,
+            numeric_readback(group, THERMAL_READBACKS[row], thermal_inputs(pv_prefix)[row], column_x,
                              control_y, POWERPI_TEMP_WIDTH, POWERPI_TOGGLE_HEIGHT - 20,
                              precision=1, font_size=19)
             label(group, f"{THERMAL_SENSORS[row]} limit", "Limit unavailable",
@@ -473,11 +504,11 @@ def powerpi_row(root, number, channels, x, y):
                   height=20, size=12, centered=True, foreground=MUTED)
             column_x += POWERPI_TEMP_WIDTH + POWERPI_COLUMN_GAP
         caption = f"Boards {BOARD_GROUPS[column]}" if number else f"Front-panel button S{channel + 1}"
-        powerpi_channel(group, channel, caption, column_x, control_y)
+        powerpi_channel(group, channel, caption, column_x, control_y, pv_prefix)
         column_x += step
 
 
-def board_sensor_group(root):
+def board_sensor_group(root, pv_prefix):
     sensor = widget(root, "group", "Board Sensor", 24, 59, POWERPI_ROW_WIDTH, 83)
     prop(sensor, "style", 3)
     prop(sensor, "transparent", True)
@@ -494,11 +525,11 @@ def board_sensor_group(root):
             label(sensor, "BME280 limit", "Limit unavailable", x + 102 + width,
                   38, column_width - 102 - width, height=34, size=12, centered=True,
                   foreground=MUTED)
-        numeric_readback(sensor, caption, f"{FPF2_POWERPI_CA}BME280:{caption.upper()}",
+        numeric_readback(sensor, caption, f"{pv_prefix}BME280:{caption.upper()}",
                          x + 102, 38, width, 34, precision=2, font_size=19)
 
 
-def thermal_panel(root, x, y, channels, sensor_indices):
+def thermal_panel(root, x, y, channels, sensor_indices, pv_prefix=FPF2_POWERPI_CA):
     card_background(root, "Thermal shutdown background", x, y, POWERPI_THERMAL_HEIGHT,
                     width=POWERPI_ROW_WIDTH)
     status = label(root, "Thermal shutdown status", "Thermal trip status unavailable - ON commands blocked",
@@ -512,11 +543,12 @@ def thermal_panel(root, x, y, channels, sensor_indices):
 
     displayed_sensors = tuple((index, THERMAL_READBACKS[index]) for index in sensor_indices)
     buttons = tuple(f"CH{channel:02d} toggle" for channel in channels)
+    inputs = thermal_inputs(pv_prefix)
     monitor_pvs(status, THERMAL_MONITOR +
                 f"\nupdate_thermal(widget, pvs, {THERMAL_SENSORS!r}, {displayed_sensors!r}, {buttons!r})\n", (
-        POWERPI_TRIPS_PV, POWERPI_LIMITS_PV,
-        *(THERMAL_INPUTS[index] for index in sensor_indices),
-        *(f"{FPF2_ENABLE_CA}{channel:02d}" for channel in channels),
+        f"{pv_prefix}TEMPERATURE:TRIPS", f"{pv_prefix}TEMPERATURE:LIMITS",
+        *(inputs[index] for index in sensor_indices),
+        *(f"{pv_prefix}ENABLE:CH{channel:02d}" for channel in channels),
     ))
 
 
@@ -526,13 +558,13 @@ def powerpi_temperature_trend(root, x, y, height):
           POWERPI_ROW_WIDTH - 32, size=16, bold=True)
     trend = widget(root, "databrowser", "PowerPi temperature trend", x + 12, y + 36,
                    POWERPI_ROW_WIDTH - 24, height - 48)
-    prop(trend, "file", "../../plots/powerpi01_pt1000.plt")
+    prop(trend, "file", "../../plots/powerpi_temperature.plt")
     prop(trend, "show_toolbar", False)
 
 
-def powerpi_dark_mode_toggle(root, x, y, width):
+def powerpi_dark_mode_toggle(root, x, y, width, pv_prefix):
     node = widget(root, "bool_button", "Panel LED dark mode toggle", x, y, width, 32)
-    prop(node, "pv_name", POWERPI_DARK_MODE_PV)
+    prop(node, "pv_name", f"{pv_prefix}PANEL:DARK_MODE")
     prop(node, "tooltip", "Turn Dark mode on to switch off all front-panel button LEDs.\n"
          "$(pv_name)\n$(pv_value)")
     prop(node, "bit", 0)
@@ -547,23 +579,53 @@ def powerpi_dark_mode_toggle(root, x, y, width):
     font(node, 14, True)
 
 
+def powerpi_macros(chamber, host, detector_rows):
+    return {
+        "POWERPI_CHAMBER": chamber,
+        "POWERPI_NAME": host,
+        **{f"POWERPI_ROW{row}": f"SCIFI{row + 1}" if row < detector_rows else "Reserved"
+           for row in range(4)},
+    }
+
+
+def powerpi_host_menu(root):
+    menu = button(root, "Select PowerPi", "$(POWERPI_CHAMBER)  /  $(POWERPI_NAME)",
+                  24, 18, 272, INK, height=36, font_size=20)
+    prop(menu, "tooltip", "Select a PowerPi front panel")
+    actions = ET.SubElement(menu, "actions")
+    for chamber, host, detector_rows in POWERPI_FLEET:
+        action = ET.SubElement(actions, "action", type="open_display")
+        prop(action, "description", f"{chamber}  /  {host}")
+        prop(action, "file", FPF2_POWERPI_DISPLAY)
+        macros = ET.SubElement(action, "macros")
+        for key, value in powerpi_macros(chamber, host, detector_rows).items():
+            prop(macros, key, value)
+        prop(action, "target", "replace")
+
+
 def powerpi_panel():
-    rows = [*FPF2_ENABLE_CHANNELS.items(), (None, range(8, 12)), (None, range(12, 16))]
+    rows = [range(first, first + 4) for first in range(0, 16, 4)]
     thermal_y = 154
     first_row_y = thermal_y + POWERPI_THERMAL_HEIGHT + 12
     row_spacing = POWERPI_ROW_HEIGHT + 12
     trend_y = first_row_y + len(rows) * row_spacing
     trend_height = 292
-    root = display("FPF2:POWERPI01", POWERPI_ROW_WIDTH + 48, trend_y + trend_height + 24)
+    root = display("$(POWERPI_CHAMBER):$(POWERPI_NAME)", POWERPI_ROW_WIDTH + 48,
+                   trend_y + trend_height + 24)
+    macros = ET.SubElement(root, "macros")
+    for key, value in powerpi_macros(*POWERPI_FLEET[0]).items():
+        prop(macros, key, f"$({key}={value})")
+
     dark_mode_width = 180
     dark_mode_x = 24 + POWERPI_ROW_WIDTH - dark_mode_width
-    label(root, "Title", "FPF2  /  POWERPI01", 24, 18, dark_mode_x - 36, 36, 26, True)
-    powerpi_dark_mode_toggle(root, dark_mode_x, 20, dark_mode_width)
-    board_sensor_group(root)
-    thermal_panel(root, 24, thermal_y, range(16), range(len(THERMAL_SENSORS)))
+    powerpi_host_menu(root)
+    powerpi_dark_mode_toggle(root, dark_mode_x, 20, dark_mode_width, FLEET_POWERPI_CA)
+    board_sensor_group(root, FLEET_POWERPI_CA)
+    thermal_panel(root, 24, thermal_y, range(16), range(len(THERMAL_SENSORS)), FLEET_POWERPI_CA)
 
-    for row, (number, channels) in enumerate(rows):
-        powerpi_row(root, number, channels, 24, first_row_y + row * row_spacing)
+    for row, channels in enumerate(rows):
+        powerpi_row(root, None, channels, 24, first_row_y + row * row_spacing,
+                    pv_prefix=FLEET_POWERPI_CA, section=f"$(POWERPI_ROW{row})")
     powerpi_temperature_trend(root, 24, trend_y, trend_height)
     return root
 
