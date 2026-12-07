@@ -1,0 +1,2276 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<display version="2.0.0">
+  <name>PowerPi diagnostics</name>
+  <width>1265</width>
+  <height>455</height>
+  <grid_visible>false</grid_visible>
+  <background_color>
+    <color red="240" green="244" blue="248" />
+  </background_color>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <x>24</x>
+    <y>18</y>
+    <width>1217</width>
+    <height>36</height>
+    <text>POWERPI  /  DIAGNOSTICS</text>
+    <font>
+      <font family="Liberation Sans" size="26.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Host heading</name>
+    <x>34</x>
+    <y>70</y>
+    <width>126</width>
+    <height>24</height>
+    <text>Host</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Chamber heading</name>
+    <x>160</x>
+    <y>70</y>
+    <width>86</width>
+    <height>24</height>
+    <text>Chamber</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>LV service heading</name>
+    <x>246</x>
+    <y>70</y>
+    <width>98</width>
+    <height>24</height>
+    <text>LV service</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Heartbeat age heading</name>
+    <x>344</x>
+    <y>70</y>
+    <width>114</width>
+    <height>24</height>
+    <text>Heartbeat age</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Uptime heading</name>
+    <x>458</x>
+    <y>70</y>
+    <width>112</width>
+    <height>24</height>
+    <text>Uptime</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>CPU load heading</name>
+    <x>570</x>
+    <y>70</y>
+    <width>82</width>
+    <height>24</height>
+    <text>CPU load</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>CPU temp. heading</name>
+    <x>652</x>
+    <y>70</y>
+    <width>90</width>
+    <height>24</height>
+    <text>CPU temp.</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Free memory heading</name>
+    <x>742</x>
+    <y>70</y>
+    <width>110</width>
+    <height>24</height>
+    <text>Free memory</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Free storage heading</name>
+    <x>852</x>
+    <y>70</y>
+    <width>108</width>
+    <height>24</height>
+    <text>Free storage</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Link heading</name>
+    <x>960</x>
+    <y>70</y>
+    <width>75</width>
+    <height>24</height>
+    <text>Link</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Undervoltage heading</name>
+    <x>1035</x>
+    <y>70</y>
+    <width>113</width>
+    <height>24</height>
+    <text>Undervoltage</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Since boot heading</name>
+    <x>1148</x>
+    <y>70</y>
+    <width>93</width>
+    <height>24</height>
+    <text>Since boot</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI01 row</name>
+    <x>24</x>
+    <y>102</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI01 hostname</name>
+    <x>34</x>
+    <y>109</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI01</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI01 chamber</name>
+    <x>160</x>
+    <y>109</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FPF2</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI01 LV service</name>
+    <x>253</x>
+    <y>109</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 Heartbeat age</name>
+    <x>351</x>
+    <y>109</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 Uptime</name>
+    <x>465</x>
+    <y>109</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 CPU load</name>
+    <x>577</x>
+    <y>109</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 CPU temp.</name>
+    <x>659</x>
+    <y>109</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 Free memory</name>
+    <x>749</x>
+    <y>109</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI01 Free storage</name>
+    <x>859</x>
+    <y>109</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI01 Link</name>
+    <x>967</x>
+    <y>109</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI01 Undervoltage</name>
+    <x>1042</x>
+    <y>109</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI01 Since boot</name>
+    <x>1155</x>
+    <y>109</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF2:POWERPI01:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI02 row</name>
+    <x>24</x>
+    <y>149</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI02 hostname</name>
+    <x>34</x>
+    <y>156</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI02</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI02 chamber</name>
+    <x>160</x>
+    <y>156</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FPF3</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI02 LV service</name>
+    <x>253</x>
+    <y>156</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 Heartbeat age</name>
+    <x>351</x>
+    <y>156</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 Uptime</name>
+    <x>465</x>
+    <y>156</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 CPU load</name>
+    <x>577</x>
+    <y>156</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 CPU temp.</name>
+    <x>659</x>
+    <y>156</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 Free memory</name>
+    <x>749</x>
+    <y>156</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI02 Free storage</name>
+    <x>859</x>
+    <y>156</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI02 Link</name>
+    <x>967</x>
+    <y>156</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI02 Undervoltage</name>
+    <x>1042</x>
+    <y>156</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI02 Since boot</name>
+    <x>1155</x>
+    <y>156</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF3:POWERPI02:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI03 row</name>
+    <x>24</x>
+    <y>196</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI03 hostname</name>
+    <x>34</x>
+    <y>203</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI03</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI03 chamber</name>
+    <x>160</x>
+    <y>203</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FPF4</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI03 LV service</name>
+    <x>253</x>
+    <y>203</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 Heartbeat age</name>
+    <x>351</x>
+    <y>203</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 Uptime</name>
+    <x>465</x>
+    <y>203</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 CPU load</name>
+    <x>577</x>
+    <y>203</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 CPU temp.</name>
+    <x>659</x>
+    <y>203</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 Free memory</name>
+    <x>749</x>
+    <y>203</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI03 Free storage</name>
+    <x>859</x>
+    <y>203</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI03 Link</name>
+    <x>967</x>
+    <y>203</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI03 Undervoltage</name>
+    <x>1042</x>
+    <y>203</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI03 Since boot</name>
+    <x>1155</x>
+    <y>203</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FPF4:POWERPI03:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI04 row</name>
+    <x>24</x>
+    <y>243</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI04 hostname</name>
+    <x>34</x>
+    <y>250</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI04</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI04 chamber</name>
+    <x>160</x>
+    <y>250</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FMF1</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI04 LV service</name>
+    <x>253</x>
+    <y>250</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 Heartbeat age</name>
+    <x>351</x>
+    <y>250</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 Uptime</name>
+    <x>465</x>
+    <y>250</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 CPU load</name>
+    <x>577</x>
+    <y>250</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 CPU temp.</name>
+    <x>659</x>
+    <y>250</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 Free memory</name>
+    <x>749</x>
+    <y>250</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI04 Free storage</name>
+    <x>859</x>
+    <y>250</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI04 Link</name>
+    <x>967</x>
+    <y>250</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI04 Undervoltage</name>
+    <x>1042</x>
+    <y>250</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI04 Since boot</name>
+    <x>1155</x>
+    <y>250</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF1:POWERPI04:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI05 row</name>
+    <x>24</x>
+    <y>290</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI05 hostname</name>
+    <x>34</x>
+    <y>297</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI05</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI05 chamber</name>
+    <x>160</x>
+    <y>297</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FMF2</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI05 LV service</name>
+    <x>253</x>
+    <y>297</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 Heartbeat age</name>
+    <x>351</x>
+    <y>297</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 Uptime</name>
+    <x>465</x>
+    <y>297</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 CPU load</name>
+    <x>577</x>
+    <y>297</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 CPU temp.</name>
+    <x>659</x>
+    <y>297</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 Free memory</name>
+    <x>749</x>
+    <y>297</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI05 Free storage</name>
+    <x>859</x>
+    <y>297</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI05 Link</name>
+    <x>967</x>
+    <y>297</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI05 Undervoltage</name>
+    <x>1042</x>
+    <y>297</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI05 Since boot</name>
+    <x>1155</x>
+    <y>297</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF2:POWERPI05:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI06 row</name>
+    <x>24</x>
+    <y>337</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI06 hostname</name>
+    <x>34</x>
+    <y>344</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI06</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI06 chamber</name>
+    <x>160</x>
+    <y>344</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FMF3</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI06 LV service</name>
+    <x>253</x>
+    <y>344</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 Heartbeat age</name>
+    <x>351</x>
+    <y>344</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 Uptime</name>
+    <x>465</x>
+    <y>344</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 CPU load</name>
+    <x>577</x>
+    <y>344</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 CPU temp.</name>
+    <x>659</x>
+    <y>344</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 Free memory</name>
+    <x>749</x>
+    <y>344</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI06 Free storage</name>
+    <x>859</x>
+    <y>344</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI06 Link</name>
+    <x>967</x>
+    <y>344</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI06 Undervoltage</name>
+    <x>1042</x>
+    <y>344</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI06 Since boot</name>
+    <x>1155</x>
+    <y>344</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FMF3:POWERPI06:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>POWERPI07 row</name>
+    <x>24</x>
+    <y>384</y>
+    <width>1217</width>
+    <height>41</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="211" green="221" blue="231" />
+    </line_color>
+    <background_color>
+      <color red="255" green="255" blue="255" />
+    </background_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI07 hostname</name>
+    <x>34</x>
+    <y>391</y>
+    <width>126</width>
+    <height>24</height>
+    <text>POWERPI07</text>
+    <font>
+      <font family="Liberation Sans" size="14.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>POWERPI07 chamber</name>
+    <x>160</x>
+    <y>391</y>
+    <width>86</width>
+    <height>24</height>
+    <text>FHF1</text>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="REGULAR" />
+    </font>
+    <foreground_color>
+      <color red="91" green="108" blue="125" />
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI07 LV service</name>
+    <x>253</x>
+    <y>391</y>
+    <width>84</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:LV:SERVICE_ACTIVE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Inactive</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 Heartbeat age</name>
+    <x>351</x>
+    <y>391</y>
+    <width>100</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:LV:HEARTBEAT_AGE</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 Uptime</name>
+    <x>465</x>
+    <y>391</y>
+    <width>98</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:UPTIME</pv_name>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 CPU load</name>
+    <x>577</x>
+    <y>391</y>
+    <width>68</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:CPU:BUSY</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 CPU temp.</name>
+    <x>659</x>
+    <y>391</y>
+    <width>76</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:CPU:TEMP</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 Free memory</name>
+    <x>749</x>
+    <y>391</y>
+    <width>96</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:MEM:AVAILABLE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>POWERPI07 Free storage</name>
+    <x>859</x>
+    <y>391</y>
+    <width>94</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:FS:ROOT:FREE_PCT</pv_name>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>true</show_units>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <font>
+      <font family="Liberation Sans" size="13.0" style="BOLD" />
+    </font>
+    <foreground_color>
+      <color red="31" green="49" blue="67" />
+    </foreground_color>
+    <background_color>
+      <color red="240" green="244" blue="248" />
+    </background_color>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI07 Link</name>
+    <x>967</x>
+    <y>391</y>
+    <width>61</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:NET:LINK</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Down</off_label>
+    <on_label>Up</on_label>
+    <off_color>
+      <color red="164" green="49" blue="53" />
+    </off_color>
+    <on_color>
+      <color red="28" green="116" blue="78" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI07 Undervoltage</name>
+    <x>1042</x>
+    <y>391</y>
+    <width>99</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:PI:UNDERVOLTAGE</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Active</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>POWERPI07 Since boot</name>
+    <x>1155</x>
+    <y>391</y>
+    <width>79</width>
+    <height>27</height>
+    <pv_name>jackie://SFRS:FHF1:POWERPI07:DIAG:PI:UNDERVOLTAGE_OCCURRED</pv_name>
+    <tooltip>$(pv_name)
+$(pv_value)</tooltip>
+    <square>true</square>
+    <labels_from_pv>false</labels_from_pv>
+    <off_label>Clear</off_label>
+    <on_label>Occurred</on_label>
+    <off_color>
+      <color red="28" green="116" blue="78" />
+    </off_color>
+    <on_color>
+      <color red="164" green="49" blue="53" />
+    </on_color>
+    <foreground_color>
+      <color red="255" green="255" blue="255" />
+    </foreground_color>
+    <font>
+      <font family="Liberation Sans" size="11.0" style="BOLD" />
+    </font>
+  </widget>
+</display>
